@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surge 插件 - iOS 上无广告的 YouTube、Spotify、SoundCloud、Tinder、X 和 Badoo</title>
+<meta name="description" content="一键安装 Surge 模块：YouTube、Spotify、SoundCloud、Tinder、X、Badoo 去广告与解锁。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#2563eb;--deep:#0b2a5b;--sky:#eaf2ff;--ink:#14213d;--muted:#5b6b82;--card:#fff;--line:#dbe7fb}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(180deg,#dbeafe 0,#f4f8ff 340px,#f7faff 100%);min-height:100vh}
+header{max-width:1080px;margin:0 auto;padding:56px 20px 8px;text-align:center}
+.badge{display:inline-block;background:#fff;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:18px 0 12px;color:var(--deep)}
+.sub{color:var(--muted);font-size:16px;line-height:1.7;max-width:640px;margin:0 auto}
+main{max-width:1080px;margin:0 auto;padding:34px 20px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(37,99,235,.07);display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:14px}
+.icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;flex:none}
+.card h2{font-size:20px}
+.tag{font-size:12px;color:var(--blue);background:var(--sky);border-radius:999px;padding:3px 9px;font-weight:600;white-space:nowrap}
+.desc{color:var(--muted);line-height:1.65;font-size:14.5px;flex:1}
+.mitm{font-size:13px;line-height:1.6;background:#f4f8ff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;word-break:break-all}
+.mitm b{color:var(--deep)}
+.btn{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:13px;border-radius:14px}
+.btn:active{opacity:.85}
+.alt{display:block;text-align:center;color:var(--muted);font-size:13px;text-decoration:none}
+details{font-size:13.5px;color:var(--muted);line-height:1.7}
+summary{cursor:pointer;color:var(--blue);font-weight:600}
+details code{background:#eef4ff;padding:1px 5px;border-radius:5px;font-size:12.5px}
+footer{max-width:1080px;margin:0 auto;padding:26px 20px 56px;color:var(--muted);font-size:13.5px;line-height:1.8;text-align:center}
+footer a{color:var(--blue)}
+.note{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:18px;font-size:14px;line-height:1.75;color:var(--muted)}
+.note b{color:var(--deep)}
+</style>
+</head>
+<body>
+<header>
+<span class="badge">Surge 模块 · 一键安装</span>
+<h1>Surge 高级插件</h1>
+<p class="sub">一键安装模块，解锁高级功能，提升应用体验。<br>在装有 Surge 的 iPhone / iPad 上打开本页，点「安装到 Surge」即可导入。</p>
+</header>
+<main>
+<div class="grid">
+
+<article class="card">
+<div class="top"><div class="icon" style="background:#ff0000">▶</div><h2>YouTube</h2><span class="tag">需 MITM</span></div>
+<p class="desc">去除 YouTube 应用广告（信息流 / 搜索 / Shorts / 播放器），可选后台播放、隐藏 Shorts、频道黑名单、字幕翻译。</p>
+<div class="mitm"><b>MITM 域名：</b>youtubei.googleapis.com、youtube.com、*.googlevideo.com 等（模块自动追加）</div>
+<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakaagiao1%2Fsurge-plugins%2Fmain%2Fmodules%2FYouTube.sgmodule">安装到 Surge</a>
+<a class="alt" href="https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/modules/YouTube.sgmodule">查看模块原文</a>
+<details><summary>参数说明</summary>
+<p><code>background_playback</code> 后台播放 · <code>hide_home_shorts / hide_shorts_everywhere / hide_shorts_tab</code> 隐藏 Shorts · <code>translation_enabled / translation_target</code> 字幕翻译（zh-CN / en-US）· <code>blocked_channels</code> 频道黑名单（空格分隔，勿含 &amp; 或 ;）· <code>playback_region</code> 播放地区。导入后在 Surge 模块参数里改。</p></details>
+</article>
+
+<article class="card">
+<div class="top"><div class="icon" style="background:#1db954">♫</div><h2>Spotify</h2><span class="tag">需 MITM</span></div>
+<p class="desc">去除广告并解锁部分 Premium 功能（Very High 音质不可用），可选隐藏发现流、会员信息、AI DJ、播客推荐。启用后请重新登录。</p>
+<div class="mitm"><b>MITM 域名：</b>spclient.wg.spotify.com、*spclient.spotify.com</div>
+<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakaagiao1%2Fsurge-plugins%2Fmain%2Fmodules%2FSpotify.sgmodule">安装到 Surge</a>
+<a class="alt" href="https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/modules/Spotify.sgmodule">查看模块原文</a>
+<details><summary>参数说明</summary>
+<p><code>hide_discovery_feed</code> 隐藏发现流 · <code>hide_membership_info</code> 隐藏会员信息 · <code>hide_ai_dj</code> 屏蔽 AI DJ · <code>hide_podcast_recs</code> 去除主页播客推荐。均为 true/false。</p></details>
+</article>
+
+<article class="card">
+<div class="top"><div class="icon" style="background:#ff5500">☁</div><h2>SoundCloud</h2><span class="tag">需 MITM</span></div>
+<p class="desc">解锁 SoundCloud Go+ 功能，可选隐藏 Upgrade 升级入口。启用后建议重新登录使更改生效。</p>
+<div class="mitm"><b>MITM 域名：</b>api-mobile.soundcloud.com、graph.soundcloud.com</div>
+<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakaagiao1%2Fsurge-plugins%2Fmain%2Fmodules%2FSoundCloud.sgmodule">安装到 Surge</a>
+<a class="alt" href="https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/modules/SoundCloud.sgmodule">查看模块原文</a>
+<details><summary>参数说明</summary>
+<p><code>hide_upsells</code> 隐藏升级入口（true/false）。注：Surge 无条件启用，GraphQL 升级入口脚本常驻。</p></details>
+</article>
+
+<article class="card">
+<div class="top"><div class="icon" style="background:#fd5068">♥</div><h2>Tinder 去广告</h2><span class="tag">需 MITM</span></div>
+<p class="desc">隐藏 Tinder 卡片流广告和 Gold / Platinum 推销。Premium 功能由服务器校验，本模块不解锁付费功能。</p>
+<div class="mitm"><b>MITM 域名：</b>api.gotinder.com</div>
+<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakaagiao1%2Fsurge-plugins%2Fmain%2Fmodules%2FTinder.sgmodule">安装到 Surge</a>
+<a class="alt" href="https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/modules/Tinder.sgmodule">查看模块原文</a>
+<details><summary>参数说明</summary><p>无参数，导入启用即可。</p></details>
+</article>
+
+<article class="card">
+<div class="top"><div class="icon" style="background:#111">𝕏</div><h2>X 去广告</h2><span class="tag">需 MITM</span></div>
+<p class="desc">移除 X 网页版（Safari / 主屏幕网页应用）主页时间线推广帖和广告轮播。原生 X App 有证书锁定，不支持。</p>
+<div class="mitm"><b>MITM 域名：</b>x.com</div>
+<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakaagiao1%2Fsurge-plugins%2Fmain%2Fmodules%2FX.sgmodule">安装到 Surge</a>
+<a class="alt" href="https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/modules/X.sgmodule">查看模块原文</a>
+<details><summary>参数说明</summary>
+<p><code>remove_promoted</code> 去推广帖 · <code>remove_ad_carousels</code> 去广告轮播 · <code>remove_who_to_follow</code> 隐藏推荐关注 · <code>remove_message_prompt</code> 隐藏私信提示 · <code>debug</code> 调试日志。</p></details>
+</article>
+
+<article class="card">
+<div class="top"><div class="icon" style="background:#6c3ce9">B</div><h2>Badoo 去广告</h2><span class="tag">无需 MITM</span></div>
+<p class="desc">屏蔽 Badoo 应用使用的广告 SDK（横幅、插页、视频广告），25 条域名拦截规则。规则对所有 App 生效，含游戏激励视频。</p>
+<div class="mitm"><b>MITM：</b>不需要，纯域名 REJECT 规则。</div>
+<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakaagiao1%2Fsurge-plugins%2Fmain%2Fmodules%2FBadoo.sgmodule">安装到 Surge</a>
+<a class="alt" href="https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/modules/Badoo.sgmodule">查看模块原文</a>
+<details><summary>参数说明</summary><p>无参数，导入启用即可。</p></details>
+</article>
+
+</div>
+<div class="note"><b>使用说明：</b>标「需 MITM」的模块需要 Surge 已开启 MITM 并信任证书，模块会自动追加所需域名。参数在导入后于 Surge 的模块参数界面修改。本站模块由 Loon 插件移植而来，未经真机逐项验证，效果以实际使用为准；介意的话先看模块原文再装。</div>
+</main>
+<footer>
+移植自 <a href="https://github.com/devchristian1337/loon-plugins">devchristian1337/loon-plugins</a>（Loon 版）· Surge 移植仓库 <a href="https://github.com/akaagiao1/surge-plugins">akaagiao1/surge-plugins</a><br>
+与你喜爱的应用无缝集成
+</footer>
+</body>
+</html>
