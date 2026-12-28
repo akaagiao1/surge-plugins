@@ -1,0 +1,30 @@
+#!name=Spotify (Surge)
+#!desc=Removes Spotify ads and unlocks some premium features (Very High quality unavailable). Optional: hide discovery feed, membership info, AI DJ, podcast recommendations. Log in again after enabling. Requires MITM. Ported from devchristian1337/loon-plugins. Adapted scripts in scripts-adapted/ are hosted in this repository.
+#!author=devchristian1337 (Loon original), Surge port
+#!icon=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/spotify.png
+#!arguments=hide_discovery_feed:true,hide_membership_info:true,hide_ai_dj:true,hide_podcast_recs:false
+#!arguments-desc=hide_discovery_feed: hide Now Playing discovery feed\nhide_membership_info: hide membership info in Settings\nhide_ai_dj: block AI DJ entry\nhide_podcast_recs: remove podcast/video suggestions from Home
+
+[Rule]
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+DOMAIN,aet.spotify.com,REJECT
+
+[Header Rewrite]
+http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize header-del if-none-match
+http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$ header-del if-none-match
+
+[URL Rewrite]
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon - reject-dict
+^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) - reject
+
+[Script]
+Spotify optional hides = type=http-request,pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:watch-feed-entrypoints\/v\d\/discovery-from-seed|pam-view-service\/)|^https:\/\/[^/]*spotify\.com\/[^?#]*37i9dQZF1EYkqdzj48dyYq,timeout=10,script-path=https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/scripts-adapted/spot-optional.js,argument="hide_discovery_feed={{{hide_discovery_feed}}};hide_membership_info={{{hide_membership_info}}};hide_ai_dj={{{hide_ai_dj}}}"
+Spotify gabo = type=http-request,pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service,timeout=10,script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-gabo.js
+Spotify search ads = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoSearchAd.js
+Spotify home ads = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/scripts-adapted/spot-NoHomeAd.js,argument="hide_podcast_recs={{{hide_podcast_recs}}}"
+Spotify scroll ads = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoScrollAd.js
+Spotify protobuf bootstrap = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-ev3.js
+Spotify protobuf config = type=http-response,pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-ev3.js
+
+[MITM]
+hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com

@@ -1,0 +1,13 @@
+#!name=SoundCloud Go+ (Surge)
+#!desc=Unlocks SoundCloud Go+ features; optionally hides Upgrade tab and listen-without-ads badge. Requires MITM. Ported from devchristian1337/loon-plugins. Adapted script scripts-adapted/soundcloud.js is hosted in this repository. Note: hide_upsells=false still runs the GraphQL upsell script in this port (Surge has no conditional enable); set hide_upsells only controls the configuration response.
+#!author=devchristian1337 (Loon original), Surge port
+#!icon=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/soundcloud.png
+#!arguments=hide_upsells:true
+#!arguments-desc=hide_upsells: hide upgrade entry points (true/false)
+
+[Script]
+SoundCloud Go+ = type=http-response,pattern=^https:\/\/api-mobile\.soundcloud\.com\/configuration\/ios,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/scripts-adapted/soundcloud.js,argument="hide_upsells={{{hide_upsells}}}"
+SoundCloud Upsells = type=http-response,pattern=^https:\/\/graph\.soundcloud\.com\/graphql,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/SoundCloud/soundcloud-upsells.js
+
+[MITM]
+hostname = %APPEND% api-mobile.soundcloud.com, graph.soundcloud.com

@@ -1,0 +1,12 @@
+#!name=X AdBlock (Surge)
+#!desc=Removes promoted posts and ad carousels from X web Home timeline (Safari/Home Screen web app). Native X app pins certificates, not supported. Requires MITM. Ported from devchristian1337/loon-plugins. Adapted script: scripts-adapted/x-adblock.js is hosted in this repository.
+#!author=devchristian1337 (Loon original), Surge port
+#!icon=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/x.png
+#!arguments=remove_promoted:true,remove_ad_carousels:true,remove_who_to_follow:false,remove_message_prompt:false,debug:false
+#!arguments-desc=remove_promoted: remove promoted posts (true/false)\nremove_ad_carousels: remove ad carousel modules\nremove_who_to_follow: hide Who to follow modules\nremove_message_prompt: hide message prompt modules\ndebug: log removals
+
+[Script]
+X timeline ads = type=http-response,pattern=^https:\/\/x\.com\/(i\/api\/)?graphql\/[^/]+\/(HomeTimeline|HomeLatestTimeline),requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/akaagiao1/surge-plugins/main/scripts-adapted/x-adblock.js,argument="remove_promoted={{{remove_promoted}}};remove_ad_carousels={{{remove_ad_carousels}}};remove_who_to_follow={{{remove_who_to_follow}}};remove_message_prompt={{{remove_message_prompt}}};debug={{{debug}}}"
+
+[MITM]
+hostname = %APPEND% x.com
